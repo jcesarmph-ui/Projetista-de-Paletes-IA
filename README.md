@@ -4,7 +4,13 @@
   <a href="README.en.md"><img src="https://img.shields.io/badge/English_–_read_in_English_→-2EA043?style=for-the-badge" alt="Read in English"/></a>
 </p>
 
-# 🪵 Desenho de Paletes com IA
+<p align="center">
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:0b1d3a,50:1f6feb,100:d4a373&text=Desenho%20de%20Paletes%20com%20IA&fontColor=ffffff&fontSize=46&fontAlignY=36&animation=fadeIn&desc=Da%20chapa%20de%20a%C3%A7o%20%C3%A0%20folha%20A3%20pronta%20para%20a%20marcenaria&descAlignY=58&descSize=18" alt="Desenho de Paletes com IA"/>
+</p>
+
+<p align="center">
+  <a href="#-visão-geral"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=58A6FF&center=true&vCenter=true&width=760&lines=Rede+neural+treinada+com+684+desenhos+reais;Conversa+em+português+com+uma+IA+100%25+local;Cada+correção+vira+regra+escrita+e+exemplo+novo;De+12+minutos+para+1+minuto+e+meio+por+palete" alt="Frases animadas"/></a>
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -30,6 +36,9 @@
   <img src="https://img.shields.io/badge/idioma-pt--BR-green?style=flat-square" alt="Idioma"/>
   <img src="https://img.shields.io/badge/versão-0.6.19_em_teste-orange?style=flat-square" alt="Versão"/>
 </p>
+
+> [!IMPORTANT]
+> Propõe o palete de madeira para uma carga de chapas de aço, conversa com quem desenha e entrega a folha A3 pronta, **aprendendo com cada correção**.
 
 <p align="center">
   <b>Programa que propõe o palete de madeira para uma carga de chapas de aço, conversa com quem
@@ -117,6 +126,14 @@ mindmap
 ---
 
 ## 📊 Em números
+
+```mermaid
+xychart-beta
+    title "Acerto na decisão do reforço (desenhos nunca vistos)"
+    x-axis ["Regras escritas", "Rede neural"]
+    y-axis "Acerto (%)" 0 --> 100
+    bar [54, 84]
+```
 
 | | Número | O que significa |
 |---|---|---|
@@ -454,5 +471,7 @@ docs/telas/      imagens do README (dados fictícios)
 <div align="center">
 
 **Cada palete que quebrava virava só um desenho novo. Agora vira conhecimento — e a próxima proposta já sai melhor.**
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=120&color=0:d4a373,50:1f6feb,100:0b1d3a&section=footer" alt=""/>
 
 </div>
