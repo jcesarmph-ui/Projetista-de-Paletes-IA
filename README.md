@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:0b1d3a,50:1f6feb,100:d4a373&text=Desenho%20de%20Paletes%20com%20IA&fontColor=ffffff&fontSize=46&fontAlignY=36&animation=fadeIn&desc=Da%20chapa%20de%20a%C3%A7o%20%C3%A0%20folha%20A3%20pronta%20para%20a%20marcenaria&descAlignY=58&descSize=18" alt="Desenho de Paletes com IA"/>
+  <img width="100%" src="docs/img/hero.svg" alt="Desenho de Paletes com IA"/>
 </p>
 
 <p align="center">
@@ -61,6 +61,8 @@
 
 ---
 
+<img width="100%" src="docs/img/sec_visao.svg" alt=""/>
+
 ## 🎯 Visão Geral
 
 Cada pedido de chapas precisa de um palete próprio: tamanho, quantas madeiras, onde vão os
@@ -115,6 +117,8 @@ mindmap
 
 ---
 
+<img width="100%" src="docs/img/sec_impacto.svg" alt=""/>
+
 ## ⏱️ Impacto: antes × depois
 
 | Tarefa | ⏳ Antes | ⚡ Depois | 📉 Ganho |
@@ -126,6 +130,8 @@ mindmap
 
 ---
 
+<img width="100%" src="docs/img/sec_numeros.svg" alt=""/>
+
 ## 📊 Em números
 
 ```mermaid
@@ -136,19 +142,9 @@ xychart-beta
     bar [54, 84]
 ```
 
-<table align="center">
-<tr>
-<td align="center" width="25%"><h1>684</h1>📄 <sub>desenhos lidos</sub></td>
-<td align="center" width="25%"><h1>403</h1>🧪 <sub>exemplos de treino</sub></td>
-<td align="center" width="25%"><h1>84%</h1>🎯 <sub>acerto no reforço</sub></td>
-<td align="center" width="25%"><h1>−88%</h1>⚡ <sub>tempo por palete</sub></td>
-</tr>
-<tr>
-<td align="center" width="25%"><h1>8/8</h1>💬 <sub>frases entendidas</sub></td>
-<td align="center" width="25%"><h1>79</h1>📦 <sub>paletes embalados</sub></td>
-<td align="center" width="25%"><h1>120</h1>✅ <sub>testes automáticos</sub></td>
-<td align="center" width="25%"><h1>v0.6.19</h1>🏷️ <sub>em teste</sub></td>
-</tr>
+<table>
+<tr><td width="25%"><img src="docs/img/c_desenhos.svg" alt="desenhos"/></td><td width="25%"><img src="docs/img/c_exemplos.svg" alt="exemplos"/></td><td width="25%"><img src="docs/img/c_acerto.svg" alt="acerto"/></td><td width="25%"><img src="docs/img/c_tempo.svg" alt="tempo"/></td></tr>
+<tr><td width="25%"><img src="docs/img/c_frases.svg" alt="frases"/></td><td width="25%"><img src="docs/img/c_embalados.svg" alt="embalados"/></td><td width="25%"><img src="docs/img/c_testes.svg" alt="testes"/></td><td width="25%"><img src="docs/img/c_versao.svg" alt="versao"/></td></tr>
 </table>
 
 <details>
@@ -167,35 +163,80 @@ xychart-beta
 
 </details>
 
+<img width="100%" src="docs/img/sec_telas.svg" alt=""/>
+
 ## 📸 Telas
 
 > [!NOTE]
 > Todas as imagens usam dados **100% fictícios** (pedidos, regras e números de desenho inventados).
 
 <p align="center">
-  <img src="docs/telas/01_proposta_escuro.png" alt="Proposta" width="100%"/><br/>
-  <i>Proposta: o pedido à esquerda, o palete em escala no meio (reforço hachurado) e, à direita, tamanho, pilhas, peso, chance de reforço, lista de corte e os ajustes.</i>
+  <img width="100%" src="docs/img/tela_1.svg" alt="Proposta"/><br/>
+  <img width="100%" src="docs/telas/01_proposta_escuro.png" alt="Proposta"/><br/>
+  <sub><i>O pedido à esquerda, o palete em escala no meio (reforço hachurado) e, à direita, tamanho, pilhas, peso, chance de reforço, lista de corte e os ajustes.</i></sub>
 </p>
+
 
 <p align="center">
-  <img src="docs/telas/04_conversa_ia.png" alt="Conversa com a IA" width="100%"/><br/>
-  <i>Conversa com a IA (resposta real do modelo local): "troque o comprimento de 1300 para 1200" refaz o palete; "está reforçado demais" tira reforço; uma frase com cara de regra vira <b>regra sugerida</b>, que só entra no manual se a pessoa aprovar.</i>
+  <img width="100%" src="docs/img/tela_2.svg" alt="Conversa com a IA"/><br/>
+  <img width="100%" src="docs/telas/04_conversa_ia.png" alt="Conversa com a IA"/><br/>
+  <sub><i>Resposta real do modelo local: "troque o comprimento de 1300 para 1200" refaz o palete; "está reforçado demais" tira reforço; frase com cara de regra vira regra sugerida, que só entra no manual se a pessoa aprovar.</i></sub>
 </p>
 
-| | |
-|---|---|
-| <img src="docs/telas/06_desenho_a3.png" alt="Desenho A3"/><br/><i>Folha A3 gerada: vista de cima cotada, lateral com cava, 3D com as peças, palete embalado, embalagem, revisões e carimbo.</i> | <img src="docs/telas/09_palete_fechado.png" alt="Palete embalado"/><br/><i>Palete embalado com as mesmas madeiras do proposto: fitas de arqueamento (comprimento pela conta), cantoneiras e protetores.</i> |
-| <img src="docs/telas/05_previa.png" alt="Prévia"/><br/><i>Prévia antes de salvar: "SALVAR NA PASTA" grava na pasta do cliente e ensina a rede; "Voltar e corrigir" não grava nada.</i> | <img src="docs/telas/02_quatro_pilhas_claro.png" alt="Quatro pilhas, modo claro"/><br/><i>Quatro pilhas em grade 2 × 2, com a madeira do meio centrada na divisa; modo claro.</i> |
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_3.svg" alt="Folha A3"/><br/>
+  <img width="100%" src="docs/telas/06_desenho_a3.png" alt="Folha A3"/><br/>
+  <sub><i>Vista de cima cotada, lateral com cava, 3D com as peças, palete embalado, embalagem, revisões e carimbo.</i></sub>
+</p>
+
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_4.svg" alt="Prévia antes de salvar"/><br/>
+  <img width="100%" src="docs/telas/05_previa.png" alt="Prévia antes de salvar"/><br/>
+  <sub><i>"SALVAR NA PASTA" grava na pasta do cliente e ensina a rede; "Voltar e corrigir" não grava nada.</i></sub>
+</p>
+
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_5.svg" alt="Manual de regras"/><br/>
+  <img width="100%" src="docs/telas/07_manual_de_regras.png" alt="Manual de regras"/><br/>
+  <sub><i>Lista com pesquisa e a ficha da regra: o quê, por quê, exemplo, origem, versão e quem salvou.</i></sub>
+</p>
 
 <details>
-<summary>🖼️ Mais telas</summary>
+<summary><b>🖼️ Mais 4 telas em tamanho grande</b></summary>
 
-| | |
-|---|---|
-| <img src="docs/telas/07_manual_de_regras.png" alt="Manual de regras"/><br/><i>Manual vivo de regras: lista com pesquisa e a ficha (o quê, por quê, exemplo, origem, versão e quem salvou).</i> | <img src="docs/telas/08_registrar_licao.png" alt="Registrar lição"/><br/><i>Registrar lição: palete que quebrou, fez barriga ou saiu reforçado demais vira regra e exemplo de correção.</i> |
-| <img src="docs/telas/03_ajustes_no_limite.png" alt="Ajustes no limite"/><br/><i>Ajustes: "+ reforço" desligado quando todos os vãos já têm reforço.</i> | |
+<p align="center">
+  <img width="100%" src="docs/img/tela_6.svg" alt="Ajustes no limite"/><br/>
+  <img width="100%" src="docs/telas/03_ajustes_no_limite.png" alt="Ajustes no limite"/><br/>
+  <sub><i>"+ reforço" desligado quando todos os vãos já têm reforço.</i></sub>
+</p>
+
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_7.svg" alt="Palete embalado"/><br/>
+  <img width="100%" src="docs/telas/09_palete_fechado.png" alt="Palete embalado"/><br/>
+  <sub><i>Mesmas madeiras do proposto: fitas de arqueamento (comprimento pela conta), cantoneiras e protetores.</i></sub>
+</p>
+
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_8.svg" alt="Registrar lição"/><br/>
+  <img width="100%" src="docs/telas/08_registrar_licao.png" alt="Registrar lição"/><br/>
+  <sub><i>Palete que quebrou, fez barriga ou saiu reforçado demais vira regra e exemplo de correção.</i></sub>
+</p>
+
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_9.svg" alt="Quatro pilhas, modo claro"/><br/>
+  <img width="100%" src="docs/telas/02_quatro_pilhas_claro.png" alt="Quatro pilhas, modo claro"/><br/>
+  <sub><i>Grade 2 × 2, com a madeira do meio centrada na divisa.</i></sub>
+</p>
 
 </details>
+
+<img width="100%" src="docs/img/sec_func.svg" alt=""/>
 
 ## ✨ Funcionalidades
 
@@ -297,6 +338,8 @@ xychart-beta
 
 </details>
 
+<img width="100%" src="docs/img/sec_ia.svg" alt=""/>
+
 ## 🧠 A IA por dentro
 
 O programa usa **duas IAs diferentes**, cada uma no que faz melhor:
@@ -374,9 +417,12 @@ programa, o que levou a resposta de 1–1,5 min para ~20 s.
 
 </details>
 
+<img width="100%" src="docs/img/sec_fluxo.svg" alt=""/>
+
 ## 🔁 Como o processo funciona
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#0b1d3a','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px'}}}%%
 flowchart LR
     A[Pedido: chapa + peso] --> B[Regras + rede neural]
     B --> C[Proposta de palete]
@@ -409,6 +455,8 @@ flowchart LR
 | 🟡 Amarelo | Avisos e a regra sugerida pela IA, esperando aprovação. |
 | 🟢 Verde | Deu certo (✔ salvou) e as respostas da IA na conversa. |
 | 🔵 Azul | O que a pessoa escreveu e o destaque da "Prancheta azul". |
+
+<img width="100%" src="docs/img/sec_arq.svg" alt=""/>
 
 ## 🏗️ Arquitetura
 
@@ -448,6 +496,8 @@ As camadas não se conhecem para cima: as regras e a rede não sabem nada da tel
 fala com o banco direto. Isso permite testar tudo com dados fictícios e trocar a interface ou o
 modelo de IA sem mexer no resto.
 
+<img width="100%" src="docs/img/sec_tec.svg" alt=""/>
+
 ## 🛠️ Tecnologias
 
 | Tecnologia | Aplicação no projeto |
@@ -463,6 +513,8 @@ modelo de IA sem mexer no resto.
 | **PyInstaller** | Programa com lançador para a pasta da rede. |
 | **pytest** + **ruff** | 120 testes automáticos e padrão de código. |
 | **Claude Code** | Desenvolvimento assistido por IA. |
+
+<img width="100%" src="docs/img/sec_dev.svg" alt=""/>
 
 ## 🛠️ Como foi desenvolvido
 
@@ -517,6 +569,8 @@ docs/telas/      imagens do README (dados fictícios)
 ```
 </details>
 
+<img width="100%" src="docs/img/sec_comp.svg" alt=""/>
+
 ## 🧠 Competências demonstradas
 
 | Área | Competências |
@@ -532,6 +586,6 @@ docs/telas/      imagens do README (dados fictícios)
 
 **Cada palete que quebrava virava só um desenho novo. Agora vira conhecimento — e a próxima proposta já sai melhor.**
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=120&color=0:d4a373,50:1f6feb,100:0b1d3a&section=footer" alt=""/>
+<img width="100%" src="docs/img/rodape.svg" alt=""/>
 
 </div>

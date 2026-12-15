@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Desenho de Paletes com IA">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07142b"><animate attributeName="stop-color" values="#07142b;#0d2a5c;#07142b" dur="9s" repeatCount="indefinite"/></stop><stop offset=".6" stop-color="#1f6feb"><animate attributeName="stop-color" values="#1f6feb;#6a3fe0;#1f6feb" dur="9s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#d4a373"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b583"/><stop offset="1" stop-color="#b9824a"/></linearGradient>
+<linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="340" fill="url(#bg)"/><rect width="1200" height="340" fill="url(#g)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="70" y="128" font-size="34" font-weight="600" fill="#fff" fill-opacity=".85" letter-spacing="6">DESENHO DE PALETES</text>
+<text x="66" y="212" font-size="92" font-weight="800" fill="url(#t)">com <tspan fill="#ffd54f">IA</tspan></text>
+<text x="70" y="260" font-size="22" fill="#fff" fill-opacity=".92">Da chapa de aço à folha A3 pronta para a marcenaria</text>
+<g font-size="15" font-weight="700" fill="#fff"><rect x="70" y="282" width="150" height="34" rx="17" fill="#fff" fill-opacity=".16"/><text x="145" y="304" text-anchor="middle">Rede neural</text>
+<rect x="232" y="282" width="150" height="34" rx="17" fill="#fff" fill-opacity=".16"/><text x="307" y="304" text-anchor="middle">IA 100% local</text>
+<rect x="394" y="282" width="150" height="34" rx="17" fill="#fff" fill-opacity=".16"/><text x="469" y="304" text-anchor="middle">Folha A3 + DXF</text></g></g>
+<g transform="translate(760,70)"><animateTransform attributeName="transform" type="translate" values="760,70;760,56;760,70" dur="5s" repeatCount="indefinite"/>
+<ellipse cx="190" cy="236" rx="210" ry="16" fill="#000" fill-opacity=".28"/>
+<g transform="translate(30,170)"><rect x="0" y="0" width="330" height="22" rx="2" fill="url(#w)" stroke="#6b3f12" stroke-width="1.2"/><rect x="20" y="22" width="50" height="34" fill="#9a6a38" stroke="#6b3f12"/><rect x="140" y="22" width="50" height="34" fill="#9a6a38" stroke="#6b3f12"/><rect x="260" y="22" width="50" height="34" fill="#9a6a38" stroke="#6b3f12"/></g>
+<g transform="translate(30,156)"><rect x="0" y="0" width="64" height="16" rx="2" fill="url(#w)" stroke="#6b3f12" stroke-width="1.2"/><rect x="72" y="0" width="64" height="16" rx="2" fill="url(#w)" stroke="#6b3f12" stroke-width="1.2"/><rect x="144" y="0" width="64" height="16" rx="2" fill="url(#w)" stroke="#6b3f12" stroke-width="1.2"/><rect x="216" y="0" width="64" height="16" rx="2" fill="url(#w)" stroke="#6b3f12" stroke-width="1.2"/><rect x="288" y="0" width="64" height="16" rx="2" fill="url(#w)" stroke="#6b3f12" stroke-width="1.2"/><rect x="0" y="0" width="0" height="0"/></g>
+<g transform="translate(52,126)" stroke="#fff" stroke-opacity=".9" stroke-width="2" fill="none" stroke-dasharray="6 6"><rect x="0" y="0" width="286" height="30" rx="3"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="2s" repeatCount="indefinite"/></rect></g>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff"><text x="195" y="116" text-anchor="middle" fill-opacity=".9">chapas de aço</text></g></g>
+</svg>
