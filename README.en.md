@@ -4,7 +4,13 @@
   <a href="README.md"><img src="https://img.shields.io/badge/Português-clique_para_ler_→-2EA043?style=for-the-badge" alt="Ler em português"/></a>
 </p>
 
-# 🪵 Pallet Design with AI
+<p align="center">
+  <img width="100%" src="docs/img/hero_en.svg" alt="Pallet Design with AI"/>
+</p>
+
+<p align="center">
+  <a href="#-overview"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=58A6FF&center=true&vCenter=true&width=760&lines=Neural+network+trained+on+684+real+drawings;Chat+in+plain+English+with+a+100%25+local+AI;Every+correction+becomes+a+written+rule+and+a+new+example;From+12+minutes+to+1.5+minutes+per+pallet" alt="Animated phrases"/></a>
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -31,6 +37,9 @@
   <img src="https://img.shields.io/badge/version-0.6.19_in_testing-orange?style=flat-square" alt="Version"/>
 </p>
 
+> [!IMPORTANT]
+> Proposes the wooden pallet for a load of steel plates, chats with the designer and delivers the A3 sheet ready, **learning from every correction**.
+
 <p align="center">
   <b>A program that proposes the wooden pallet for a load of steel plates, chats with the
   designer and delivers the A3 sheet ready for the carpentry shop — learning from every correction.</b><br/>
@@ -51,6 +60,8 @@
 </p>
 
 ---
+
+<img width="100%" src="docs/img/sec_visao_en.svg" alt=""/>
 
 ## 🎯 Overview
 
@@ -106,17 +117,38 @@ mindmap
 
 ---
 
+<img width="100%" src="docs/img/sec_impacto_en.svg" alt=""/>
+
 ## ⏱️ Impact: Before × After
 
 | Task | ⏳ Before | ⚡ After | 📉 Gain |
 |---|---|---|---|
 | Analysing and drawing one pallet | 10 to 15 min | 1 to 2 min | ≈ **88%** less time (average ~12.5 min down to ~1.5 min) |
 
-> Times are **estimated averages** per task.
+> [!TIP]
+> From ~12.5 min to ~1.5 min per pallet: **≈ 88% less time**. Times are estimated averages per task.
 
 ---
 
+<img width="100%" src="docs/img/sec_numeros_en.svg" alt=""/>
+
 ## 📊 In numbers
+
+```mermaid
+xychart-beta
+    title "Reinforcement decision accuracy (unseen drawings)"
+    x-axis ["Written rules", "Neural network"]
+    y-axis "Accuracy (%)" 0 --> 100
+    bar [54, 84]
+```
+
+<table>
+<tr><td width="25%"><img src="docs/img/c_desenhos_en.svg" alt="desenhos"/></td><td width="25%"><img src="docs/img/c_exemplos_en.svg" alt="exemplos"/></td><td width="25%"><img src="docs/img/c_acerto_en.svg" alt="acerto"/></td><td width="25%"><img src="docs/img/c_tempo_en.svg" alt="tempo"/></td></tr>
+<tr><td width="25%"><img src="docs/img/c_frases_en.svg" alt="frases"/></td><td width="25%"><img src="docs/img/c_embalados_en.svg" alt="embalados"/></td><td width="25%"><img src="docs/img/c_testes_en.svg" alt="testes"/></td><td width="25%"><img src="docs/img/c_versao_en.svg" alt="versao"/></td></tr>
+</table>
+
+<details>
+<summary><b>📋 See all numbers with explanations</b></summary>
 
 | | Number | What it means |
 |---|---|---|
@@ -129,38 +161,90 @@ mindmap
 | 🐍 | **~6,200 lines** of code + **~1,800** of tests | Python in independent layers. |
 | 🏷️ | **Version `v0.6.19`** | In testing with the people who draw the pallets. |
 
+</details>
+
+<img width="100%" src="docs/img/sec_telas_en.svg" alt=""/>
+
 ## 📸 Screens
 
+> [!NOTE]
 > All images use **100% fictitious** data (invented orders, rules and drawing numbers).
 
 <p align="center">
-  <img src="docs/telas/01_proposta_escuro.png" alt="Proposal" width="100%"/><br/>
-  <i>Proposal: the order on the left, the pallet to scale in the middle (hatched reinforcement) and, on the right, size, stacks, weight, reinforcement chance, cutting list and the adjustments.</i>
+  <img width="100%" src="docs/img/tela_1_en.svg" alt="Proposal"/><br/>
+  <img width="100%" src="docs/telas/01_proposta_escuro.png" alt="Proposal"/><br/>
+  <sub><i>The order on the left, the pallet to scale in the middle (hatched reinforcement) and, on the right, size, stacks, weight, reinforcement chance, cutting list and the adjustments.</i></sub>
 </p>
+
 
 <p align="center">
-  <img src="docs/telas/04_conversa_ia.png" alt="Conversation with the AI" width="100%"/><br/>
-  <i>Conversation with the AI (real answer from the local model): "change the length from 1300 to 1200" redoes the pallet; "it is over-reinforced" removes reinforcement; a sentence that looks like a rule becomes a <b>suggested rule</b>, which only enters the rulebook if the person approves it.</i>
+  <img width="100%" src="docs/img/tela_2_en.svg" alt="Conversation with the AI"/><br/>
+  <img width="100%" src="docs/telas/04_conversa_ia.png" alt="Conversation with the AI"/><br/>
+  <sub><i>Real answer from the local model: "change the length from 1300 to 1200" redoes the pallet; "too reinforced" removes reinforcement; a rule-like sentence becomes a suggested rule that only enters the rulebook if the person approves.</i></sub>
 </p>
 
-| | |
-|---|---|
-| <img src="docs/telas/06_desenho_a3.png" alt="A3 drawing"/><br/><i>Generated A3 sheet: dimensioned top view, side view with notch, 3D with the parts, packed pallet, packaging, revisions and title block.</i> | <img src="docs/telas/09_palete_fechado.png" alt="Packed pallet"/><br/><i>Packed pallet with the same timber as the proposed one: strapping bands (length by calculation), corner protectors and edge guards.</i> |
-| <img src="docs/telas/05_previa.png" alt="Preview"/><br/><i>Preview before saving: "SAVE TO FOLDER" writes to the customer folder and teaches the network; "Go back and correct" saves nothing.</i> | <img src="docs/telas/02_quatro_pilhas_claro.png" alt="Four stacks, light mode"/><br/><i>Four stacks in a 2 × 2 grid, with the middle timber centered on the boundary; light mode.</i> |
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_3_en.svg" alt="A3 sheet"/><br/>
+  <img width="100%" src="docs/telas/06_desenho_a3.png" alt="A3 sheet"/><br/>
+  <sub><i>Dimensioned top view, side view with notch, 3D with the parts, packed pallet, packaging, revisions and title block.</i></sub>
+</p>
+
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_4_en.svg" alt="Preview before saving"/><br/>
+  <img width="100%" src="docs/telas/05_previa.png" alt="Preview before saving"/><br/>
+  <sub><i>"SAVE TO FOLDER" writes to the customer folder and teaches the network; "Go back and fix" saves nothing.</i></sub>
+</p>
+
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_5_en.svg" alt="Rulebook"/><br/>
+  <img width="100%" src="docs/telas/07_manual_de_regras.png" alt="Rulebook"/><br/>
+  <sub><i>List with search and the rule sheet: what, why, example, origin, version and who saved it.</i></sub>
+</p>
 
 <details>
-<summary>🖼️ More screens</summary>
+<summary><b>🖼️ 4 more screens in large size</b></summary>
 
-| | |
-|---|---|
-| <img src="docs/telas/07_manual_de_regras.png" alt="Rulebook"/><br/><i>Living rulebook: list with search and the record card (what, why, example, origin, version and who saved).</i> | <img src="docs/telas/08_registrar_licao.png" alt="Log lesson"/><br/><i>Log lesson: a pallet that broke, sagged or came out over-reinforced becomes a rule and a correction example.</i> |
-| <img src="docs/telas/03_ajustes_no_limite.png" alt="Adjustments at the limit"/><br/><i>Adjustments: "+ reinforcement" switched off when every span already has reinforcement.</i> | |
+<p align="center">
+  <img width="100%" src="docs/img/tela_6_en.svg" alt="Adjustments at the limit"/><br/>
+  <img width="100%" src="docs/telas/03_ajustes_no_limite.png" alt="Adjustments at the limit"/><br/>
+  <sub><i>"+ reinforcement" is switched off when every span already has reinforcement.</i></sub>
+</p>
+
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_7_en.svg" alt="Packed pallet"/><br/>
+  <img width="100%" src="docs/telas/09_palete_fechado.png" alt="Packed pallet"/><br/>
+  <sub><i>Same timbers as the proposed one: strapping bands (length from the calculation), corner angles and protectors.</i></sub>
+</p>
+
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_8_en.svg" alt="Register a lesson"/><br/>
+  <img width="100%" src="docs/telas/08_registrar_licao.png" alt="Register a lesson"/><br/>
+  <sub><i>A pallet that broke, sagged or came out over-reinforced becomes a rule and a correction example.</i></sub>
+</p>
+
+
+<p align="center">
+  <img width="100%" src="docs/img/tela_9_en.svg" alt="Four stacks, light mode"/><br/>
+  <img width="100%" src="docs/telas/02_quatro_pilhas_claro.png" alt="Four stacks, light mode"/><br/>
+  <sub><i>2 × 2 grid, with the middle timber centred on the boundary.</i></sub>
+</p>
 
 </details>
 
+<img width="100%" src="docs/img/sec_func_en.svg" alt=""/>
+
 ## ✨ Features
 
-### 📐 Pallet proposal
+> [!TIP]
+> Click each title to open the details.
+
+<details open>
+<summary><b>📐 Pallet proposal</b></summary>
 
 | Function | What it does |
 |---|---|
@@ -172,7 +256,10 @@ mindmap
 | Limits | Pallet up to 3000 mm (a larger plate is centered, with the overhang on each side flagged); warning above 4 t. |
 | Cutting list | "N × length — top / bottom / reinforcement timber", ready for the carpentry shop. |
 
-### 🎛️ Adjustments and learning
+</details>
+
+<details>
+<summary><b>🎛️ Adjustments and learning</b></summary>
 
 | Function | What it does |
 |---|---|
@@ -183,7 +270,10 @@ mindmap
 | Retraining | When the drawing is saved, the approved pallet becomes an example (worth more than an old drawing) and the network is retrained in seconds. |
 | Log lesson | Broke / Sagged / Over-reinforced / Other problem → rule in the rulebook + correction as an example + retraining. |
 
-### 💬 Conversation with the AI
+</details>
+
+<details>
+<summary><b>💬 Conversation with the AI</b></summary>
 
 | Function | What it does |
 |---|---|
@@ -194,7 +284,10 @@ mindmap
 | Spinner | Shows that the AI is thinking; the screen does not freeze. |
 | Local and free | Open model running on the computer itself: nothing leaves the company. |
 
-### 📖 Living rulebook
+</details>
+
+<details>
+<summary><b>📖 Living rulebook</b></summary>
 
 | Function | What it does |
 |---|---|
@@ -203,7 +296,10 @@ mindmap
 | Recycle bin | Deleting sends to the Recycle bin, from where it is restored or deleted for good. |
 | Search | Searches the title, the text and the reason. |
 
-### 🖨️ A3 drawing in PDF
+</details>
+
+<details>
+<summary><b>🖨️ A3 drawing in PDF</b></summary>
 
 | Part of the sheet | What it shows |
 |---|---|
@@ -215,7 +311,10 @@ mindmap
 | Revisions and title block | Revision table, material, tolerance, drawing and product number, calculated weight; **Drawn by: AI** and who approved. |
 | Preview | The whole sheet on screen before saving. |
 
-### 🔁 Revisions and folders
+</details>
+
+<details>
+<summary><b>🔁 Revisions and folders</b></summary>
 
 | Function | What it does |
 |---|---|
@@ -225,7 +324,10 @@ mindmap
 | Obsolete | The previous revision goes to the obsolete folder, nothing is deleted. |
 | DXF | The drawing also comes out as DXF for CAD, as an extra. |
 
-### 🌗 Look and network use
+</details>
+
+<details>
+<summary><b>🌗 Look and network use</b></summary>
 
 | Function | What it does |
 |---|---|
@@ -233,6 +335,10 @@ mindmap
 | Full screen | Always opens occupying the whole screen. |
 | Network folder | Launcher copies the program to the PC once per version; rules, trained network and drawings stay on the network, the same for everyone. |
 | Safe network database | SQLite in traditional journal mode, short transactions and daily backup. |
+
+</details>
+
+<img width="100%" src="docs/img/sec_ia_en.svg" alt=""/>
 
 ## 🧠 The AI inside
 
@@ -311,9 +417,12 @@ program opens, which brought the answer down from 1–1.5 min to ~20 s.
 
 </details>
 
+<img width="100%" src="docs/img/sec_fluxo_en.svg" alt=""/>
+
 ## 🔁 How the process works
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#0b1d3a','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px'}}}%%
 flowchart LR
     A[Order: plate + weight] --> B[Rules + neural network]
     B --> C[Pallet proposal]
@@ -346,6 +455,8 @@ flowchart LR
 | 🟡 Yellow | Warnings and the rule suggested by the AI, awaiting approval. |
 | 🟢 Green | It worked (✔ saved) and the AI's answers in the conversation. |
 | 🔵 Blue | What the person wrote and the highlight of the "Blue drafting board". |
+
+<img width="100%" src="docs/img/sec_arq_en.svg" alt=""/>
 
 ## 🏗️ Architecture
 
@@ -385,6 +496,8 @@ The layers do not know about each other upwards: the rules and the network know 
 talk to the database directly. This allows testing everything with fictitious data and swapping the interface or the
 AI model without touching the rest.
 
+<img width="100%" src="docs/img/sec_tec_en.svg" alt=""/>
+
 ## 🛠️ Technologies
 
 | Technology | Application in the project |
@@ -401,15 +514,31 @@ AI model without touching the rest.
 | **pytest** + **ruff** | 120 automated tests and code standard. |
 | **Claude Code** | AI-assisted development. |
 
+<img width="100%" src="docs/img/sec_dev_en.svg" alt=""/>
+
 ## 🛠️ How it was built
 
-- Real drawings and rules **never go to GitHub**: tests and images use fictitious data.
+> [!WARNING]
+> Real drawings and rules **never go to GitHub**: tests and images use fictitious data.
+
 - Before creating a new AI, what already existed ready-made (libraries and open models) was tested.
 - Each step in a branch with a Pull Request and its own version (semantic versioning).
 - Each business rule confirmed with the people who draw the pallets before becoming code.
 - Developed with **Claude Code** as a pair-programming partner, with tests at every step.
 
 ### 🗺️ Roadmap
+
+```mermaid
+timeline
+    title Project evolution
+    0.1 : Reading the drawings and inventory
+    0.2 : Living rulebook
+    0.3 : Example base by OCR and CAD
+    0.4 : Neural network and proposal screen
+    0.5 : A3 drawing in PDF and DXF
+    0.6 : AI conversation, lessons, packed pallet
+    1.0.0 : In use at the company (next)
+```
 
 - [x] **0.1** — Read the existing drawings (title block, dimensions, dimension lines) and build the inventory
 - [x] **0.2** — Living rulebook (screen + SQLite, Recycle bin, conflict warning)
@@ -440,6 +569,8 @@ docs/telas/      imagens do README (dados fictícios)
 ```
 </details>
 
+<img width="100%" src="docs/img/sec_comp_en.svg" alt=""/>
+
 ## 🧠 Demonstrated skills
 
 | Area | Skills |
@@ -454,5 +585,8 @@ docs/telas/      imagens do README (dados fictícios)
 <div align="center">
 
 **Every pallet that broke used to become just a new drawing. Now it becomes knowledge — and the next proposal already comes out better.**
+
+
+<img width="100%" src="docs/img/rodape_en.svg" alt=""/>
 
 </div>
