@@ -346,3 +346,21 @@ def test_rodinha_gira_enquanto_a_ia_pensa(painel):
     painel._cliente_ia = IAFalsa()
     painel.enviar_para_ia("oi")  # em segundo plano: a resposta chega depois
     assert painel.rodinha_ia.girando() and painel.status_ia.text() == "A IA está pensando"
+
+
+def test_ensinar_sem_salvar(tmp_path):
+    from desenho_paletes.dados.repositorio import RepositorioRegras
+    from desenho_paletes.servicos.aprendizado import ler_aprovados
+
+    app = QApplication.instance() or QApplication([])
+    painel = PainelProposta("escuro", tmp_path, repo=RepositorioRegras(tmp_path / "regras.db"))
+    _preencher(painel, esp="1,0", larg="1000", comp="2000", pedido_kg="1000")
+    painel.calcular()
+    painel.botoes_ajuste["mais_reforco"].click()
+    texto = painel.ensinar_sem_salvar()
+    assert "nenhum desenho foi salvo" in texto
+    [linha] = ler_aprovados(tmp_path)
+    assert linha["arquivo"].startswith("ENSINO ") and linha["ajustes"]
+    assert not list(tmp_path.rglob("*.pdf"))  # nada de PDF
+    painel.close()
+    del app

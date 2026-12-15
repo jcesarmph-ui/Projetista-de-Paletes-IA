@@ -274,6 +274,13 @@ class PainelProposta(QWidget):
         self.botao_licao.clicked.connect(lambda: self.registrar_licao())
         self.botao_licao.setVisible(self._repo is not None)
         grade_ajuste.addWidget(self.botao_licao, 4, 0, 1, 2)
+        self.botao_ensinar = QPushButton("Ensinar sem salvar")
+        self.botao_ensinar.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.botao_ensinar.setToolTip("O palete que está na tela é o certo: a rede aprende com "
+                                      "ele, mas nenhum desenho é gerado nem salvo na pasta")
+        self.botao_ensinar.clicked.connect(lambda: self.ensinar_sem_salvar())
+        self.botao_ensinar.setVisible(self._repo is not None)
+        grade_ajuste.addWidget(self.botao_ensinar, 5, 0, 1, 2)
         self.resultado_licao = QLabel()
         self.resultado_licao.setObjectName("ok")
         self.resultado_licao.setWordWrap(True)
@@ -958,6 +965,15 @@ class PainelProposta(QWidget):
         if janela.exec() and janela.mensagem:
             self.mostrar_licao_salva(janela.mensagem)
         return janela
+
+    def ensinar_sem_salvar(self) -> str:
+        """Aprende com o palete da tela sem gerar PDF/DXF nem mexer na pasta da marcenaria
+        (usuário, 2026-12-15: testar com itens que já existem sem sobrescrever o desenho)."""
+        p = self._pedido
+        arquivo = f"ENSINO {p.esp:g}x{p.larg:g}x{p.comp:g} {p.pilhas}p"
+        texto = "✔ Ensinado, nenhum desenho foi salvo" + self._aprender(arquivo)
+        self.mostrar_licao_salva(texto)
+        return texto
 
     def mostrar_licao_salva(self, texto: str) -> None:
         self.resultado_licao.setText(texto)
