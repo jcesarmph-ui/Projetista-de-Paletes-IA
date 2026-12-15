@@ -79,30 +79,9 @@ palete**, e cada correção feita no dia a dia vira regra escrita e exemplo novo
 | Desenho, lista de peças e embalagem feitos à mão. | Botão **GERAR DESENHO**: folha A3 no formato da empresa, com prévia. | PDF pronto para a marcenaria, sem abrir o CAD. |
 | Desenhos revisados se perdem entre versões. | **Revisão automática**: próxima letra, tabela de revisões mantida, anterior em obsoletos. | Histórico de cada palete organizado na pasta do cliente. |
 
-```mermaid
-mindmap
-  root((Desenho de Paletes IA))
-    Proposta
-      Tamanho e pilhas
-      Madeiras e reforços
-      Peso e lista de corte
-    Rede neural
-      Centenas de desenhos reais
-      Nº de madeiras
-      Padrão do reforço
-    Conversa com a IA
-      Ajustes por frase
-      Troca de medidas
-      Regra sugerida
-    Aprendizado
-      Manual de regras
-      Registrar lição
-      Retreino em segundos
-    Desenho A3
-      Vistas cotadas e 3D
-      Palete embalado
-      Revisões e obsoletos
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_pilares.svg" alt="Pilares do projeto"/>
+</p>
 
 ### 🎯 Objetivos
 
@@ -134,13 +113,9 @@ mindmap
 
 ## 📊 Em números
 
-```mermaid
-xychart-beta
-    title "Acerto na decisão do reforço (desenhos nunca vistos)"
-    x-axis ["Regras escritas", "Rede neural"]
-    y-axis "Acerto (%)" 0 --> 100
-    bar [54, 84]
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_acerto.svg" alt="Acerto na decisão do reforço: regras escritas 54%, rede neural 84%"/>
+</p>
 
 <table>
 <tr><td width="25%"><img src="docs/img/c_desenhos.svg" alt="desenhos"/></td><td width="25%"><img src="docs/img/c_exemplos.svg" alt="exemplos"/></td><td width="25%"><img src="docs/img/c_acerto.svg" alt="acerto"/></td><td width="25%"><img src="docs/img/c_tempo.svg" alt="tempo"/></td></tr>
@@ -353,27 +328,9 @@ O programa usa **duas IAs diferentes**, cada uma no que faz melhor:
 
 ### Rede neural: corrigir as regras, não substituí-las
 
-```mermaid
-flowchart LR
-    subgraph E["Entrada"]
-        E1[Medidas da chapa]
-        E2[Espessura e peso]
-        E3[Resposta das regras]
-    end
-    subgraph O["Camada oculta (16 neurônios)"]
-        O1((n))
-        O2((n))
-        O3((n))
-    end
-    subgraph S["Saída"]
-        S1[Madeiras de cima]
-        S2[Madeiras de baixo]
-        S3[Tem reforço?]
-        S4[Padrão do reforço]
-    end
-    E1 & E2 & E3 --> O1 & O2 & O3
-    O1 & O2 & O3 --> S1 & S2 & S3 & S4
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_rede.svg" alt="Rede neural: entradas, camada oculta e saídas"/>
+</p>
 
 A rede recebe as medidas **e a resposta das regras escritas**, e aprende onde as regras erram.
 Ela foi medida em **validação cruzada separada por item** (revisões do mesmo item nunca ficam
@@ -421,33 +378,13 @@ programa, o que levou a resposta de 1–1,5 min para ~20 s.
 
 ## 🔁 Como o processo funciona
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#0b1d3a','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px'}}}%%
-flowchart LR
-    A[Pedido: chapa + peso] --> B[Regras + rede neural]
-    B --> C[Proposta de palete]
-    C --> D{Pessoa avalia}
-    D -- "botões ou conversa" --> E[Ajuste: + madeira, − reforço,<br/>nova medida...]
-    E --> C
-    D -- "deu problema" --> L[Registrar lição]
-    L --> R[(Manual de regras)]
-    R --> B
-    D -- "GERAR DESENHO" --> P[Prévia A3]
-    P -- "Voltar e corrigir" --> C
-    P -- "SALVAR NA PASTA" --> F[PDF na pasta do cliente]
-    F --> X[(Palete aprovado vira exemplo)]
-    X -- "retreino em segundos" --> B
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_processo.svg" alt="Fluxo do processo: pedido, proposta, ajustes, lição, prévia e retreino"/>
+</p>
 
-```mermaid
-flowchart LR
-    A["Nº do produto"] --> B["Nº do desenho<br/>sai sozinho"]
-    B --> C[Pasta do cliente]
-    C --> D{Já existe?}
-    D -- "não" --> E[Emissão inicial: rev A]
-    D -- "sim" --> F[Próxima revisão]
-    F --> G[Anterior vai para OBSOLETO]
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_revisao.svg" alt="Fluxo de revisões do desenho"/>
+</p>
 
 | Cor | Significado |
 |---|---|
@@ -460,37 +397,9 @@ flowchart LR
 
 ## 🏗️ Arquitetura
 
-```mermaid
-flowchart TB
-    subgraph I["interface (PySide6)"]
-        I1[Proposta e conversa]
-        I2[Manual de regras]
-        I3[Lição, prévia, revisões]
-    end
-    subgraph S["servicos"]
-        S1[proposta]
-        S2[conversa com a IA]
-        S3[aprendizado e lição]
-        S4[embalagem, revisão, pasta]
-    end
-    subgraph N["rede + base"]
-        N1[rede neural MLP]
-        N2[base de exemplos e gerador]
-    end
-    subgraph D["desenho + leitura"]
-        D1[gerar PDF e DXF]
-        D2[leitores de PDF, OCR e DXF]
-    end
-    subgraph G["dados"]
-        G1[(SQLite: regras)]
-        G2[(exemplos e aprovados)]
-    end
-    I --> S
-    S --> N
-    S --> D
-    S --> G
-    S2 -. "localhost" .-> O[Ollama no próprio PC]
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_arquitetura.svg" alt="Arquitetura em camadas"/>
+</p>
 
 As camadas não se conhecem para cima: as regras e a rede não sabem nada da tela, e a tela não
 fala com o banco direto. Isso permite testar tudo com dados fictícios e trocar a interface ou o
@@ -528,17 +437,9 @@ modelo de IA sem mexer no resto.
 
 ### 🗺️ Roteiro
 
-```mermaid
-timeline
-    title Evolução do projeto
-    0.1 : Leitura dos desenhos e inventário
-    0.2 : Manual vivo de regras
-    0.3 : Base de exemplos por OCR e CAD
-    0.4 : Rede neural e tela de proposta
-    0.5 : Desenho A3 em PDF e DXF
-    0.6 : Conversa com a IA, lições, palete embalado
-    1.0.0 : Em uso na empresa (próximo)
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_tempo.svg" alt="Evolução do projeto"/>
+</p>
 
 - [x] **0.1** — Ler os desenhos existentes (carimbo, medidas, cotas) e montar o inventário
 - [x] **0.2** — Manual vivo de regras (tela + SQLite, Lixeira, aviso de conflito)

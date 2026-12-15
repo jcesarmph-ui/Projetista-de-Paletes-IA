@@ -79,30 +79,9 @@ pallet**, and every correction made day to day becomes a written rule and a new 
 | Drawing, parts list and packing done by hand. | **GENERATE DRAWING** button: A3 sheet in the company format, with preview. | PDF ready for the carpentry shop, without opening CAD. |
 | Revised drawings get lost between versions. | **Automatic revision**: next letter, revision table kept up to date, previous one moved to obsolete. | History of each pallet organized in the customer folder. |
 
-```mermaid
-mindmap
-  root((Pallet Design AI))
-    Proposal
-      Size and stacks
-      Timber and reinforcements
-      Weight and cutting list
-    Neural network
-      Hundreds of real drawings
-      Number of timber pieces
-      Reinforcement pattern
-    Conversation with the AI
-      Adjustments by sentence
-      Dimension changes
-      Suggested rule
-    Learning
-      Rulebook
-      Log lesson
-      Retraining in seconds
-    A3 drawing
-      Dimensioned and 3D views
-      Packed pallet
-      Revisions and obsolete
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_pilares_en.svg" alt="Project pillars"/>
+</p>
 
 ### 🎯 Goals
 
@@ -134,13 +113,9 @@ mindmap
 
 ## 📊 In numbers
 
-```mermaid
-xychart-beta
-    title "Reinforcement decision accuracy (unseen drawings)"
-    x-axis ["Written rules", "Neural network"]
-    y-axis "Accuracy (%)" 0 --> 100
-    bar [54, 84]
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_acerto_en.svg" alt="Reinforcement decision accuracy: written rules 54%, neural network 84%"/>
+</p>
 
 <table>
 <tr><td width="25%"><img src="docs/img/c_desenhos_en.svg" alt="desenhos"/></td><td width="25%"><img src="docs/img/c_exemplos_en.svg" alt="exemplos"/></td><td width="25%"><img src="docs/img/c_acerto_en.svg" alt="acerto"/></td><td width="25%"><img src="docs/img/c_tempo_en.svg" alt="tempo"/></td></tr>
@@ -353,27 +328,9 @@ The program uses **two different AIs**, each doing what it does best:
 
 ### Neural network: correcting the rules, not replacing them
 
-```mermaid
-flowchart LR
-    subgraph E["Input"]
-        E1[Plate dimensions]
-        E2[Thickness and weight]
-        E3[Answer from the rules]
-    end
-    subgraph O["Hidden layer (16 neurons)"]
-        O1((n))
-        O2((n))
-        O3((n))
-    end
-    subgraph S["Output"]
-        S1[Top timber]
-        S2[Bottom timber]
-        S3[Has reinforcement?]
-        S4[Reinforcement pattern]
-    end
-    E1 & E2 & E3 --> O1 & O2 & O3
-    O1 & O2 & O3 --> S1 & S2 & S3 & S4
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_rede_en.svg" alt="Neural network: inputs, hidden layer and outputs"/>
+</p>
 
 The network receives the dimensions **and the answer from the written rules**, and learns where the rules are wrong.
 It was measured with **cross-validation separated by item** (revisions of the same item never end up
@@ -421,33 +378,13 @@ program opens, which brought the answer down from 1–1.5 min to ~20 s.
 
 ## 🔁 How the process works
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#0b1d3a','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px'}}}%%
-flowchart LR
-    A[Order: plate + weight] --> B[Rules + neural network]
-    B --> C[Pallet proposal]
-    C --> D{Person reviews}
-    D -- "buttons or conversation" --> E[Adjustment: + timber, − reinforcement,<br/>new dimension...]
-    E --> C
-    D -- "problem occurred" --> L[Log lesson]
-    L --> R[(Rulebook)]
-    R --> B
-    D -- "GENERATE DRAWING" --> P[A3 preview]
-    P -- "Go back and correct" --> C
-    P -- "SAVE TO FOLDER" --> F[PDF in the customer folder]
-    F --> X[(Approved pallet becomes an example)]
-    X -- "retraining in seconds" --> B
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_processo_en.svg" alt="Process flow: order, proposal, adjustments, lesson, preview and retraining"/>
+</p>
 
-```mermaid
-flowchart LR
-    A["Product no."] --> B["Drawing no.<br/>comes out by itself"]
-    B --> C[Customer folder]
-    C --> D{Already exists?}
-    D -- "no" --> E[Initial issue: rev A]
-    D -- "yes" --> F[Next revision]
-    F --> G[Previous goes to OBSOLETE]
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_revisao_en.svg" alt="Drawing revision flow"/>
+</p>
 
 | Color | Meaning |
 |---|---|
@@ -460,37 +397,9 @@ flowchart LR
 
 ## 🏗️ Architecture
 
-```mermaid
-flowchart TB
-    subgraph I["interface (PySide6)"]
-        I1[Proposal and conversation]
-        I2[Rulebook]
-        I3[Lesson, preview, revisions]
-    end
-    subgraph S["servicos"]
-        S1[proposal]
-        S2[conversation with the AI]
-        S3[learning and lesson]
-        S4[packaging, revision, folder]
-    end
-    subgraph N["network + base"]
-        N1[MLP neural network]
-        N2[example base and generator]
-    end
-    subgraph D["drawing + reading"]
-        D1[generate PDF and DXF]
-        D2[PDF, OCR and DXF readers]
-    end
-    subgraph G["data"]
-        G1[(SQLite: rules)]
-        G2[(examples and approved)]
-    end
-    I --> S
-    S --> N
-    S --> D
-    S --> G
-    S2 -. "localhost" .-> O[Ollama on the PC itself]
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_arquitetura_en.svg" alt="Layered architecture"/>
+</p>
 
 The layers do not know about each other upwards: the rules and the network know nothing about the screen, and the screen does not
 talk to the database directly. This allows testing everything with fictitious data and swapping the interface or the
@@ -528,17 +437,9 @@ AI model without touching the rest.
 
 ### 🗺️ Roadmap
 
-```mermaid
-timeline
-    title Project evolution
-    0.1 : Reading the drawings and inventory
-    0.2 : Living rulebook
-    0.3 : Example base by OCR and CAD
-    0.4 : Neural network and proposal screen
-    0.5 : A3 drawing in PDF and DXF
-    0.6 : AI conversation, lessons, packed pallet
-    1.0.0 : In use at the company (next)
-```
+<p align="center">
+  <img width="100%" src="docs/img/dg_tempo_en.svg" alt="Project evolution"/>
+</p>
 
 - [x] **0.1** — Read the existing drawings (title block, dimensions, dimension lines) and build the inventory
 - [x] **0.2** — Living rulebook (screen + SQLite, Recycle bin, conflict warning)
