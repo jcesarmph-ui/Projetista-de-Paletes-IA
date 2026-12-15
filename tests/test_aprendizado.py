@@ -53,3 +53,32 @@ def test_retreinar_aprende_com_o_aprovado(tmp_path):
     assert antes.lista[0] == (3, 2000, "cima")
     assert depois.lista[0] == (4, 2000, "cima")  # aprendeu: agora já propõe 4
     assert any(t == "reforco" for _, _, t in depois.lista)
+
+
+def test_vizinhos_so_variam_o_que_nao_muda_a_regra():
+    from desenho_paletes.base.gerador import qtd_madeiras_baixo, qtd_madeiras_cima
+    from desenho_paletes.rede.modelo import Amostra
+
+    a = Amostra(1000, 2000, 1.0, 1000, 4, 3, 1, "50-99-0001", "1|1|150")
+    vs = aprendizado.vizinhos(a)
+    assert len(vs) == aprendizado.VIZINHOS
+    assert len({(v.largura, v.comprimento) for v in vs}) > 1  # não é a mesma medida repetida
+    for v in vs:  # mesma resposta aprovada, mesmas regras, lado menor < maior
+        assert (v.madeiras_cima, v.madeiras_baixo, v.padrao) == (4, 3, "1|1|150")
+        assert (qtd_madeiras_cima(v.largura), qtd_madeiras_baixo(v.comprimento)) == (
+            qtd_madeiras_cima(1000), qtd_madeiras_baixo(2000))
+        assert v.largura < v.comprimento
+
+
+def test_aprende_a_regiao_e_nao_so_o_ponto(tmp_path):
+    """Lição em 1000×2000: medida parecida (mesmas regras) herda; medida de outra faixa não."""
+    _base_ficticia(tmp_path)
+    p = Pedido(esp=1.0, larg=1000, comp=2000, pedido_kg=1000)
+    aprendizado.registrar(tmp_path, propor(p, ajustes=Ajustes(madeiras=1, reforco=7)), "ENSINO")
+    aprendizado.retreinar(tmp_path)
+    rede = carregar(tmp_path / aprendizado.MODELO)
+    parecida = propor(Pedido(esp=1.0, larg=1030, comp=2040, pedido_kg=1030), rede)
+    assert parecida.lista[0][0] == 4  # nunca viu 1030×2040, mas é da mesma região
+    # medida de outra faixa: continua pelas regras (não ganha madeira só por causa da lição)
+    distante = Pedido(esp=1.0, larg=500, comp=1000, pedido_kg=1000)
+    assert propor(distante, rede).lista[0][0] == propor(distante).lista[0][0]

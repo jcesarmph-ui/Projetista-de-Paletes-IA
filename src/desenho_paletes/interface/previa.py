@@ -1,7 +1,8 @@
 """Prévia do desenho antes de salvar (pedido do usuário, 2026-12-07).
 
 O GERAR DESENHO mostra a folha como ficou; só o SALVAR NA PASTA grava na pasta da marcenaria
-(e a rede aprende). "Voltar e corrigir" fecha sem salvar nada.
+(e a rede aprende). "Voltar e corrigir" fecha sem salvar nada. "ENSINAR SEM SALVAR" faz a
+rede aprender como esse palete deve ficar, sem gravar nada na pasta (2026-12-15).
 """
 
 from __future__ import annotations
@@ -33,6 +34,9 @@ def imagem_do_pdf(pdf: Path, largura: int, altura: int | None = None) -> QPixmap
     return QPixmap.fromImage(img.copy())  # copy: a memória do pix some depois
 
 
+ENSINAR = 2  # código de retorno de "ENSINAR SEM SALVAR" (0 = voltar, 1 = salvar)
+
+
 class JanelaPrevia(QDialog):
     def __init__(self, pdf: Path, destino: Path, parent=None) -> None:
         super().__init__(parent)
@@ -57,8 +61,15 @@ class JanelaPrevia(QDialog):
         self.botao_salvar.setObjectName("principal")
         self.botao_salvar.setCursor(Qt.CursorShape.PointingHandCursor)
         self.botao_salvar.clicked.connect(self.accept)
+        self.botao_ensinar = QPushButton("ENSINAR SEM SALVAR")
+        self.botao_ensinar.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.botao_ensinar.setToolTip("A rede aprende que este é o palete certo para estas "
+                                      "medidas (e medidas parecidas), mas nada é gravado na "
+                                      "pasta da marcenaria")
+        self.botao_ensinar.clicked.connect(lambda: self.done(ENSINAR))
         botoes.addWidget(self.botao_voltar)
         botoes.addStretch(1)
+        botoes.addWidget(self.botao_ensinar)
         botoes.addWidget(self.botao_salvar)
         corpo.addLayout(botoes)
 

@@ -289,6 +289,37 @@ def test_gerar_desenho_mostra_previa_e_so_salva_ao_confirmar(painel, tmp_path):
     assert destino.exists() and str(destino) in painel.resultado_pdf.text()
 
 
+def test_previa_ensinar_sem_salvar_na_pasta(painel, tmp_path):
+    from desenho_paletes.servicos.aprendizado import ler_aprovados
+
+    for k, v in dict(esp="1,90", larg="1200", comp="2242", pedido_kg="1000").items():
+        painel.campos[k].setText(v)
+    painel.calcular()
+    painel.campos_carimbo["numero"].setText("50-99-0009")
+    painel.campos_carimbo["aprovador"].setText("Fulano")
+    assert painel.gerar_desenho(tmp_path / "saida", confirmar=lambda *_: "ensinar") is None
+    assert not (tmp_path / "saida").exists()  # nada na pasta da marcenaria
+    assert "nenhum desenho foi salvo" in painel.resultado_pdf.text()
+    [linha] = ler_aprovados(painel._pasta_dados or tmp_path)
+    assert linha["arquivo"].startswith("ENSINO ")
+
+
+def test_janela_previa_tem_botao_ensinar(tmp_path):
+    from desenho_paletes.interface.previa import ENSINAR, JanelaPrevia
+
+    app = QApplication.instance() or QApplication([])
+    import pymupdf
+
+    pdf = tmp_path / "a.pdf"
+    d = pymupdf.open()
+    d.new_page(width=300, height=200)
+    d.save(pdf)
+    j = JanelaPrevia(pdf, tmp_path / "x.pdf")
+    j.botao_ensinar.click()
+    assert j.result() == ENSINAR
+    del app
+
+
 def test_ajuste_no_limite_fica_desligado(painel):
     """+ reforço com todos os vãos preenchidos não muda nada: botão desligado."""
     for k, v in dict(esp="1,90", larg="1200", comp="2242", pedido_kg="1000").items():

@@ -728,7 +728,16 @@ class PainelProposta(QWidget):
             final = onde / nome_do_arquivo(dados["numero"], letra)
             previa = gerar_pdf(pr, Path(tempfile.mkdtemp(prefix="previa_palete_")) / final.name,
                                cb, raiz / "logo_mg_escuro.png", sug.desenho, sug.embalagem)
-            if not (confirmar or self._ver_previa)(previa, final):
+            escolha = (confirmar or self._ver_previa)(previa, final)
+            if escolha == "ensinar":  # aprende, mas não grava nada na pasta da marcenaria
+                fechamento.registrar_aprovada(raiz, pr.comprimento, pr.largura, sug,
+                                              self._nome_ensino())  # a embalagem também
+                self.resultado_pdf.setObjectName("ok")
+                self.resultado_pdf.setText(
+                    "✔ Ensinado, nenhum desenho foi salvo" + self._aprender(self._nome_ensino()))
+                _mostrar_resultado(self.resultado_pdf)
+                return None
+            if not escolha:
                 self.resultado_pdf.setObjectName("dica")
                 self.resultado_pdf.setText("Desenho não salvo: voltou para corrigir.")
                 _mostrar_resultado(self.resultado_pdf)
@@ -753,12 +762,18 @@ class PainelProposta(QWidget):
         _mostrar_resultado(self.resultado_pdf)
         return destino
 
-    def _ver_previa(self, pdf: Path, destino: Path) -> bool:
-        from desenho_paletes.interface.previa import JanelaPrevia
+    def _ver_previa(self, pdf: Path, destino: Path):
+        """True = salvar na pasta; "ensinar" = só a rede aprende; False = voltar."""
+        from desenho_paletes.interface.previa import ENSINAR, JanelaPrevia
 
         janela = JanelaPrevia(pdf, destino, self)
         janela.setWindowState(Qt.WindowState.WindowMaximized)
-        return bool(janela.exec())
+        codigo = janela.exec()
+        return "ensinar" if codigo == ENSINAR else bool(codigo)
+
+    def _nome_ensino(self) -> str:
+        p = self._pedido
+        return f"ENSINO {p.esp:g}x{p.larg:g}x{p.comp:g} {p.pilhas}p"
 
     # ---------- conversa com a IA (Ollama) ----------
     def _cliente(self):
@@ -974,8 +989,7 @@ class PainelProposta(QWidget):
             texto = "✖ Calcule o palete antes de ensinar"
             self.mostrar_licao_salva(texto)
             return texto
-        arquivo = f"ENSINO {p.esp:g}x{p.larg:g}x{p.comp:g} {p.pilhas}p"
-        texto = "✔ Ensinado, nenhum desenho foi salvo" + self._aprender(arquivo)
+        texto = "✔ Ensinado, nenhum desenho foi salvo" + self._aprender(self._nome_ensino())
         self.mostrar_licao_salva(texto)
         return texto
 
