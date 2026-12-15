@@ -354,6 +354,7 @@ def test_ensinar_sem_salvar(tmp_path):
 
     app = QApplication.instance() or QApplication([])
     painel = PainelProposta("escuro", tmp_path, repo=RepositorioRegras(tmp_path / "regras.db"))
+    assert "Calcule o palete" in painel.ensinar_sem_salvar()  # sem proposta não quebra
     _preencher(painel, esp="1,0", larg="1000", comp="2000", pedido_kg="1000")
     painel.calcular()
     painel.botoes_ajuste["mais_reforco"].click()

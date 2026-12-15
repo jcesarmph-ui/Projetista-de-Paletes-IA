@@ -285,7 +285,7 @@ class PainelProposta(QWidget):
         self.resultado_licao.setObjectName("ok")
         self.resultado_licao.setWordWrap(True)
         self.resultado_licao.hide()  # só ocupa lugar quando tem texto
-        grade_ajuste.addWidget(self.resultado_licao, 5, 0, 1, 2)
+        grade_ajuste.addWidget(self.resultado_licao, 6, 0, 1, 2)
         lado.addLayout(grade_ajuste)
         self.info_ajustes = QLabel()
         self.info_ajustes.setObjectName("dica")
@@ -970,6 +970,10 @@ class PainelProposta(QWidget):
         """Aprende com o palete da tela sem gerar PDF/DXF nem mexer na pasta da marcenaria
         (usuário, 2026-12-15: testar com itens que já existem sem sobrescrever o desenho)."""
         p = self._pedido
+        if p is None or self.proposta is None:
+            texto = "✖ Calcule o palete antes de ensinar"
+            self.mostrar_licao_salva(texto)
+            return texto
         arquivo = f"ENSINO {p.esp:g}x{p.larg:g}x{p.comp:g} {p.pilhas}p"
         texto = "✔ Ensinado, nenhum desenho foi salvo" + self._aprender(arquivo)
         self.mostrar_licao_salva(texto)
