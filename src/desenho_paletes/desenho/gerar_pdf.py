@@ -705,17 +705,20 @@ def _vista_embalada_gerada(pg, pr: PropostaCompleta, emb, area: pymupdf.Rect,
         alvos.setdefault(tipo, pt(xc, C, (Z + z_fim) / 2))
         alvos.setdefault("cantoneira_esq", pt(xc, C, Z - a / 2))
 
-    # Só a fita que desce na face das cavas passa DENTRO da cava (usuário, 2026-12-11): a
+    # As duas fitas abraçam a carga: descem coladas na face até a aresta de baixo e somem por
+    # baixo dela, sem pender no ar sobre o palete (usuário, 2026-12-15: até o chão parecia
+    # "caindo" em vez de envolver o material).
+    # Antes: só a fita que desce na face das cavas passa DENTRO da cava (usuário, 2026-12-11): a
     # transversal desce na face de lado (x = L), centrada numa madeira de baixo ("horizontal"
     # na vista de cima), até a cava dela. A outra (longitudinal) desce na face da frente
     # (y = C) e NÃO usa cava: fica centralizada e dividida por igual na largura, descendo até
     # o chão (se fosse nas madeiras de cima, ficariam todas na ponta).
     centros_y = sorted((c.y0 + c.y1) / 2 for c in caixas if c.tipo == "baixo")
     for yc in _escolher_centros(centros_y, emb.transversais):
-        fita_em_x(yc, CAVA_PROFUNDIDADE, "transversal")
+        fita_em_x(yc, base, "transversal")
     n_long = emb.longitudinais
     for i in range(n_long):
-        fita_em_y(L * (i + 0.5) / n_long, 0.0, "longitudinal")
+        fita_em_y(L * (i + 0.5) / n_long, base, "longitudinal")
     for c in protetores:  # os de trás primeiro (os da frente cobrem)
         for f in _faces(c, pt):
             poligono(f, 0.5)
