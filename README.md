@@ -121,7 +121,8 @@ mindmap
 |---|---|---|---|
 | Analisar e desenhar um palete | 10 a 15 min | 1 a 2 min | ≈ **88%** menos tempo (média de ~12,5 min para ~1,5 min) |
 
-> Tempos em **médias estimadas** por tarefa.
+> [!TIP]
+> De ~12,5 min para ~1,5 min por palete: **≈ 88% menos tempo**. Tempos em médias estimadas por tarefa.
 
 ---
 
@@ -135,6 +136,24 @@ xychart-beta
     bar [54, 84]
 ```
 
+<table align="center">
+<tr>
+<td align="center" width="25%"><h1>684</h1>📄 <sub>desenhos lidos</sub></td>
+<td align="center" width="25%"><h1>403</h1>🧪 <sub>exemplos de treino</sub></td>
+<td align="center" width="25%"><h1>84%</h1>🎯 <sub>acerto no reforço</sub></td>
+<td align="center" width="25%"><h1>−88%</h1>⚡ <sub>tempo por palete</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><h1>8/8</h1>💬 <sub>frases entendidas</sub></td>
+<td align="center" width="25%"><h1>79</h1>📦 <sub>paletes embalados</sub></td>
+<td align="center" width="25%"><h1>120</h1>✅ <sub>testes automáticos</sub></td>
+<td align="center" width="25%"><h1>v0.6.19</h1>🏷️ <sub>em teste</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>📋 Ver todos os números com explicação</b></summary>
+
 | | Número | O que significa |
 |---|---|---|
 | 📄 | **684 desenhos lidos** | PDFs de paletes lidos pelo programa (carimbo, cotas, lista de peças por OCR). |
@@ -146,8 +165,11 @@ xychart-beta
 | 🐍 | **~6.200 linhas** de código + **~1.800** de testes | Python em camadas independentes. |
 | 🏷️ | **Versão `v0.6.19`** | Em teste com quem desenha os paletes. |
 
+</details>
+
 ## 📸 Telas
 
+> [!NOTE]
 > Todas as imagens usam dados **100% fictícios** (pedidos, regras e números de desenho inventados).
 
 <p align="center">
@@ -177,7 +199,11 @@ xychart-beta
 
 ## ✨ Funcionalidades
 
-### 📐 Proposta do palete
+> [!TIP]
+> Clique em cada título para abrir os detalhes.
+
+<details open>
+<summary><b>📐 Proposta do palete</b></summary>
 
 | Função | O que faz |
 |---|---|
@@ -189,7 +215,10 @@ xychart-beta
 | Limites | Palete até 3000 mm (chapa maior fica centralizada, com a sobra de cada lado avisada); aviso acima de 4 t. |
 | Lista de corte | "N × comprimento — madeira de cima / de baixo / reforço", pronta para a marcenaria. |
 
-### 🎛️ Ajustes e aprendizado
+</details>
+
+<details>
+<summary><b>🎛️ Ajustes e aprendizado</b></summary>
 
 | Função | O que faz |
 |---|---|
@@ -200,7 +229,10 @@ xychart-beta
 | Retreino | Ao salvar o desenho, o palete aprovado vira exemplo (vale mais que um desenho antigo) e a rede é retreinada em segundos. |
 | Registrar lição | Quebrou / Fez barriga / Reforçado demais / Outro problema → regra no manual + correção como exemplo + retreino. |
 
-### 💬 Conversa com a IA
+</details>
+
+<details>
+<summary><b>💬 Conversa com a IA</b></summary>
 
 | Função | O que faz |
 |---|---|
@@ -211,7 +243,10 @@ xychart-beta
 | Rodinha | Mostra que a IA está pensando; a tela não trava. |
 | Local e gratuita | Modelo aberto rodando no próprio computador: nada sai da empresa. |
 
-### 📖 Manual vivo de regras
+</details>
+
+<details>
+<summary><b>📖 Manual vivo de regras</b></summary>
 
 | Função | O que faz |
 |---|---|
@@ -220,7 +255,10 @@ xychart-beta
 | Lixeira | Excluir manda para a Lixeira, de onde se restaura ou exclui de vez. |
 | Pesquisa | Busca no título, no texto e no motivo. |
 
-### 🖨️ Desenho A3 em PDF
+</details>
+
+<details>
+<summary><b>🖨️ Desenho A3 em PDF</b></summary>
 
 | Parte da folha | O que mostra |
 |---|---|
@@ -232,7 +270,10 @@ xychart-beta
 | Revisões e carimbo | Tabela de revisões, material, tolerância, número do desenho e do produto, peso calculado; **Des.: IA** e quem aprovou. |
 | Prévia | A folha inteira na tela antes de salvar. |
 
-### 🔁 Revisões e pastas
+</details>
+
+<details>
+<summary><b>🔁 Revisões e pastas</b></summary>
 
 | Função | O que faz |
 |---|---|
@@ -242,7 +283,10 @@ xychart-beta
 | Obsoletos | A revisão anterior vai para a pasta de obsoletos, sem apagar nada. |
 | DXF | O desenho também sai em DXF para o CAD, como extra. |
 
-### 🌗 Visual e uso em rede
+</details>
+
+<details>
+<summary><b>🌗 Visual e uso em rede</b></summary>
 
 | Função | O que faz |
 |---|---|
@@ -250,6 +294,8 @@ xychart-beta
 | Tela cheia | Abre sempre ocupando a tela inteira. |
 | Pasta da rede | Lançador copia o programa para o PC uma vez por versão; regras, rede treinada e desenhos ficam na rede, iguais para todos. |
 | Banco seguro em rede | SQLite em modo de diário tradicional, transações curtas e cópia de segurança diária. |
+
+</details>
 
 ## 🧠 A IA por dentro
 
@@ -420,13 +466,27 @@ modelo de IA sem mexer no resto.
 
 ## 🛠️ Como foi desenvolvido
 
-- Desenhos e regras **reais nunca vão para o GitHub**: testes e imagens usam dados fictícios.
+> [!WARNING]
+> Desenhos e regras **reais nunca vão para o GitHub**: testes e imagens usam dados fictícios.
+
 - Antes de criar uma IA nova, foi testado o que já existia pronto (bibliotecas e modelos abertos).
 - Cada etapa numa branch com Pull Request e versão própria (versionamento semântico).
 - Cada regra de negócio confirmada com quem desenha os paletes antes de virar código.
 - Desenvolvido com **Claude Code** como par de programação, com testes a cada etapa.
 
 ### 🗺️ Roteiro
+
+```mermaid
+timeline
+    title Evolução do projeto
+    0.1 : Leitura dos desenhos e inventário
+    0.2 : Manual vivo de regras
+    0.3 : Base de exemplos por OCR e CAD
+    0.4 : Rede neural e tela de proposta
+    0.5 : Desenho A3 em PDF e DXF
+    0.6 : Conversa com a IA, lições, palete embalado
+    1.0.0 : Em uso na empresa (próximo)
+```
 
 - [x] **0.1** — Ler os desenhos existentes (carimbo, medidas, cotas) e montar o inventário
 - [x] **0.2** — Manual vivo de regras (tela + SQLite, Lixeira, aviso de conflito)
